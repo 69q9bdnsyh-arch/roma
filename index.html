@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roma seyahat planı</title>
+<meta name="claude:search" content="Dört günlük Roma seyahat planı: yılbaşı gecesi, gün gün gezilecek yerler, yemek yerleri ve pratik bilgiler. Gidilen yerleri işaretleyip favorilere ekleyebileceğin, not alabileceğin interaktif bir gezi defteri. Gün batımı renklerinde Kolezyum ve çam silüetli bir kapakla açılır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3e6cf,#1a1210);--card:light-dark(#fffaf1,#251a16);--ink:light-dark(#2a1a12,#f3e6cf);--mut:light-dark(#6e5646,#bfa894);
+--red:light-dark(#9e2a1f,#e0624f);--ochre:#d9952b;--line:light-dark(#e1cdb0,#3b2b24);--ok:light-dark(#3d6b3a,#8fc48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:var(--red)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(#2b1530 0%,#8a2c22 48%,#e0873a 78%,#f2c46b 100%);color:#fff6e6;position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:end;min-height:min(58vh,520px);padding-top:28px}
+.hero h1{font-size:clamp(40px,7vw,72px);font-weight:800;letter-spacing:.02em}
+.hero p{max-width:34em;margin:10px 0 0;color:#ffe9cc}
+.tarih{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.tarih span{background:#0003;border:1px solid #fff4;border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero svg{margin-top:-10px}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabs button{flex:none;font:600 15px Figtree,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+main{padding:22px 0 50px}
+.gun h2{font-size:clamp(28px,4vw,42px)}
+.alt{color:var(--mut);margin:6px 0 18px;max-width:60em}
+.uyari{background:var(--card);border-left:4px solid var(--ochre);padding:10px 14px;border-radius:8px;margin:0 0 18px;font-size:15px}
+.akis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.it.bitti{opacity:.55}.it.bitti h3{text-decoration:line-through}
+.saat{font-weight:700;color:var(--red);font-size:15px;padding-top:2px}
+.it h3{font-family:Figtree,sans-serif;font-size:17px;font-weight:700}
+.it p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.etk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.etk span,.etk a{font-size:13px;border-radius:99px;padding:3px 10px;background:var(--bg);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.etk a{color:var(--red);font-weight:600}
+.btns{display:flex;flex-direction:column;gap:6px}
+.btns button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.btns button[aria-pressed=true].ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btns button[aria-pressed=true].fav{background:var(--ochre);color:#2a1a12;border-color:var(--ochre)}
+@media(max-width:520px){.it{grid-template-columns:minmax(0,1fr) auto}.saat{grid-column:1/-1;padding:0}}
+.filtre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.filtre button{font:600 14px Figtree,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.filtre button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ipucu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ipucu div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ipucu h3{font-family:Figtree,sans-serif;font-size:16px;color:var(--red)}
+.ipucu p{margin:6px 0 0;font-size:15px}
+textarea{width:100%;min-height:160px;font:16px/1.5 Figtree,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px}
+.say{font-weight:700;color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.kv circle{animation:p 2.6s ease-out infinite}.kv g:nth-child(2) circle{animation-delay:.9s}.kv g:nth-child(3) circle{animation-delay:1.7s}
+@keyframes p{0%{opacity:0;r:2}30%{opacity:1}100%{opacity:0;r:26}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <h1>Roma</h1>
+   <p>Yılbaşını Circo Massimo'da karşıla, 1 Ocak'ı Vatikan ve Trastevere'de ağır ağır geçir, 2 Ocak'ta Kolezyum ile Sistina'yı yap, 3 Ocak'ta son bir carbonara yiyip dön.</p>
+   <div class="tarih"><span>31 Ara Perşembe</span><span>1 Oca Cuma</span><span>2 Oca Cumartesi</span><span>3 Oca Pazar</span></div>
+  </div>
+  <svg viewBox="0 0 600 330" role="img" aria-label="Gün batımında Kolezyum, kubbe ve çam ağaçları, gökte havai fişekler">
+   <g class="kv" fill="none" stroke-width="2.5">
+    <g stroke="#ffd98a"><circle cx="140" cy="70" r="2"/></g>
+    <g stroke="#ff9b7a"><circle cx="470" cy="50" r="2"/></g>
+    <g stroke="#fff1c9"><circle cx="320" cy="40" r="2"/></g>
+   </g>
+   <circle cx="300" cy="250" r="70" fill="#ffd27a" opacity=".45"/>
+   <path d="M470 205 q0-62 52-62 q52 0 52 62z" fill="#3a1a18"/><rect x="514" y="118" width="16" height="28" fill="#3a1a18"/><path d="M522 104l-6 14h12z" fill="#3a1a18"/>
+   <rect x="452" y="205" width="140" height="30" fill="#3a1a18"/>
+   <path d="M60 330V170q0-36 40-46q90-22 190-22t190 22q40 10 40 46v160z" fill="#5a2418"/>
+   <g fill="#e9a24f" opacity=".9">
+    <g id="r1"><rect x="92" y="178" width="22" height="34" rx="11"/><rect x="132" y="174" width="22" height="34" rx="11"/><rect x="172" y="171" width="22" height="34" rx="11"/><rect x="212" y="169" width="22" height="34" rx="11"/><rect x="252" y="168" width="22" height="34" rx="11"/><rect x="292" y="168" width="22" height="34" rx="11"/><rect x="332" y="168" width="22" height="34" rx="11"/><rect x="372" y="169" width="22" height="34" rx="11"/><rect x="412" y="171" width="22" height="34" rx="11"/><rect x="452" y="174" width="22" height="34" rx="11"/><rect x="492" y="178" width="22" height="34" rx="11"/></g>
+    <use href="#r1" y="52"/><use href="#r1" y="104"/>
+   </g>
+   <path d="M60 160q240-50 480 0" stroke="#7a3322" stroke-width="10" fill="none"/>
+   <g fill="#1f0f0d"><rect x="18" y="210" width="8" height="120"/><ellipse cx="22" cy="204" rx="46" ry="20"/><rect x="560" y="236" width="7" height="94"/><ellipse cx="563" cy="230" rx="38" ry="16"/></g>
+   <rect y="310" width="600" height="20" fill="#2a120e"/>
+  </svg>
+ </div>
+</header>
+
+<nav><div class="wrap tabs" role="tablist" id="tabs"></div></nav>
+
+<main class="wrap">
+ <section id="gunler"></section>
+
+ <section id="yemek" hidden>
+  <h2 style="font-size:clamp(28px,4vw,42px)">Yemek listesi</h2>
+  <p class="alt">Roma mutfağının dörtlüsü: <b>carbonara</b>, <b>cacio e pepe</b>, <b>amatriciana</b>, <b>gricia</b>. Yanında supplì (kızarmış pilav topu), pizza al taglio ve gelato. Popüler trattoriaları 1-2 gün önceden ayırt, tatil günlerinde açık mı diye telefonla sor.</p>
+  <p class="uyari"><b>Domuz notu:</b> Carbonara, amatriciana ve gricia'daki <i>guanciale</i> domuz yanağıdır. İstemiyorsan cacio e pepe (sadece peynir ve karabiber) güvenli. Garsona "senza maiale" (domuzsuz) diyebilirsin.</p>
+  <div class="filtre" id="yfiltre"></div>
+  <ul class="akis" id="ylist"></ul>
+ </section>
+
+ <section id="bilgi" hidden>
+  <h2 style="font-size:clamp(28px,4vw,42px)">Bilmen gerekenler</h2>
+  <p class="alt">Fiyatlar 2026 sonu itibarıyla yaklaşık. Biletleri resmî sitelerden al, aracı sitelere fazla para verme.</p>
+  <div class="ipucu" id="ipucu"></div>
+ </section>
+
+ <section id="notlar" hidden>
+  <h2 style="font-size:clamp(28px,4vw,42px)">Notlarım</h2>
+  <p class="alt">Rezervasyon saatleri, otel adresi, uçuş kodu. Bu cihazda saklanır.</p>
+  <textarea id="not" placeholder="Örn: Roscioli 2 Ocak 20:30, 2 kişi"></textarea>
+  <p class="alt" id="ozet"></p>
+ </section>
+</main>
+
+<footer><div class="wrap">Kaynaklar: Turismo Roma, Colosseum Arkeoloji Parkı, Vatikan Müzeleri, romeing.it, Michelin Guide. Konser kadrosu ve saatler değişebilir, gitmeden teyit et. Uçuş saatlerini bilmediğim için 31'inde öğlen varış, 3'ünde öğleden sonra dönüş varsaydım.</div></footer>
+
+<script>
+{
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Roma');
+const GUN=[
+ {id:'g31',ad:'31 Ara',bas:'31 Aralık · Varış ve yılbaşı gecesi',alt:'Merkezdeki klasikleri yürüyerek yap, erken akşam yemeği ye, 21:00 gibi Circo Massimo\'ya geç.',uy:'Yılbaşı gecesi restoranlar sabit ve pahalı menü yapar. Mutlaka rezervasyon yap ya da hafif atıştır, konserde yer.',it:[
+  ['13:00','Otele yerleş, Termini\'den metroyla merkeze','Fiumicino\'dan Leonardo Express 32 dk. Metro ve otobüste temassız kartla geçebilirsin.',['Ulaşım'],'Roma Termini'],
+  ['14:30','Pantheon','2000 yıllık kubbe, içeride tavandaki açıklık. Giriş 5 €, online al.',['Tarihi','5 €'],'Pantheon'],
+  ['15:30','Sant\'Eustachio Il Caffè','Pantheon\'un 1 dk yanında, Roma\'nın en ünlü espressosu. Ayakta iç, daha ucuz.',['Kahve'],'Sant\'Eustachio Il Caffè'],
+  ['16:00','Piazza Navona','Bernini\'nin Dört Nehir Çeşmesi. Aralıkta Noel pazarı kurulur.',['Meydan','Ücretsiz'],'Piazza Navona'],
+  ['17:00','Trevi Çeşmesi','Havuz önüne iniş 2 € (9:00-22:00), yukarıdaki meydandan bakmak bedava. Arkanı dön, sağ elinle sol omzundan bozuk para at.',['Simge','2 €'],'Fontana di Trevi'],
+  ['17:45','İspanyol Merdivenleri ve Via Condotti','Merdivenlerde oturmak yasak, yürümek serbest. Işıklı alışveriş caddesi hemen önünde.',['Meydan','Ücretsiz'],'Piazza di Spagna'],
+  ['19:00','Erken akşam yemeği','Rezervasyonlu bir trattoria ya da Supplizio\'da supplì ile hafif geç.',['Yemek'],'Supplizio'],
+  ['21:00','Circo Massimo yılbaşı konseri','Ücretsiz açık hava konseri. Listelenen isimler: Fiorella Mannoia, Mannarino, Noemi, Gigi D\'Agostino. Cam şişe, alkol ve havai fişek yasak, girişte arama var.',['Yılbaşı','Ücretsiz'],'Circo Massimo'],
+  ['00:00','Gece yarısı','Resmî havai fişek kesin değil. Alternatif manzara noktaları: Pincio terası ve Gianicolo tepesi. Metro 02:30\'a kadar çalışır, otobüsler erken kesilir.',['Yılbaşı'],'Terrazza del Pincio']
+ ]},
+ {id:'g01',ad:'1 Oca',bas:'1 Ocak · Tatil günü, ağır tempo',alt:'Geç kalk. Bugün Kolezyum, Forum ve Vatikan Müzeleri kapalı. Vatikan meydanı, Tiber kıyısı ve Trastevere günü.',uy:'Toplu taşıma 08:00\'de başlar, tatil tarifesiyle çalışır. Gideceğin restorana açık mı diye önceden bak.',it:[
+  ['10:30','Geç kahvaltı: Antico Forno Roscioli','Pizza bianca, maritozzo, cornetto. Tatilde açık olmayabilir, değilse otelin yakınında bir bar.',['Kahvaltı'],'Antico Forno Roscioli'],
+  ['12:00','Aziz Petrus Meydanı, Papa\'nın Angelus duası','Her yıl 1 Ocak öğlen Papa pencereden dua eder, meydan ücretsiz. Sabah bazilikada ayin olur. Saati Vatican News\'ten teyit et.',['Vatikan','Ücretsiz'],'Piazza San Pietro'],
+  ['13:30','Castel Sant\'Angelo ve Melekler Köprüsü','Bernini heykelli köprüde yürü. Kalenin içi tatilde kapalı olabilir, dışarıdan bile çok güzel.',['Tarihi'],'Ponte Sant\'Angelo'],
+  ['14:30','Tiber boyunca Trastevere\'ye yürüyüş','Sarmaşıklı dar sokaklar. Santa Maria in Trastevere\'nin altın mozaiklerine bak.',['Semt','Ücretsiz'],'Santa Maria in Trastevere'],
+  ['16:15','Gianicolo tepesinde gün batımı','Güneş 16:50 civarı batar. Bütün Roma kubbeleriyle ayağının altında.',['Manzara','Ücretsiz'],'Terrazza del Gianicolo'],
+  ['19:30','Trastevere\'de akşam yemeği','Da Enzo al 29 veya Tonnarello. Tatil günü kuyruk uzun olur, erken git.',['Yemek'],'Trastevere']
+ ]},
+ {id:'g02',ad:'2 Oca',bas:'2 Ocak · Büyük gün: Kolezyum ve Vatikan',alt:'Antik Roma sabah, Sistina öğleden sonra. İki bileti de önceden online al, gişede saatlerce beklersin.',uy:'Kolezyum kış saatleri 08:30-16:30, son giriş 15:30. Vatikan Müzeleri 08:00-20:00, son giriş 18:00. İkisi de cumartesi açık.',it:[
+  ['08:30','Kolezyum','İlk seansı al, kalabalıktan önce gir. Bilet yaklaşık 18 €, Forum ve Palatino dahil.',['Antik','~18 €'],'Colosseo'],
+  ['10:00','Roma Forumu ve Palatino Tepesi','Aynı biletle. Palatino\'dan Circo Massimo ve Forum manzarası. Rahat ayakkabı şart.',['Antik'],'Foro Romano'],
+  ['12:30','Monti semtinde öğle yemeği','Kolezyum\'a 5 dk. Trapizzino veya küçük bir trattoria, ardından Madonna dei Monti meydanında kahve.',['Yemek'],'Rione Monti'],
+  ['14:15','Pizzarium Bonci (opsiyonel atıştırma)','Vatikan\'a yürüme mesafesinde, Roma\'nın en iyi dilim pizzası. Ayakta yenir.',['Yemek'],'Pizzarium Bonci'],
+  ['14:45','Vatikan Müzeleri ve Sistina Şapeli','Raphael Odaları, Haritalar Galerisi, Michelangelo\'nun tavanı. Yaklaşık 3 saat ayır. Bilet 20-22 €. Şort ve açık omuz yasak.',['Müze','~20 €'],'Musei Vaticani'],
+  ['18:00','Aziz Petrus Bazilikası (açıksa)','Michelangelo\'nun Pietà\'sı. Kubbeye çıkış ayrı ücretli. Akşam kapanış saatini kontrol et.',['Vatikan'],'Basilica di San Pietro'],
+  ['20:30','Testaccio\'da akşam yemeği','Flavio al Velavevodetto (cacio e pepe), Felice a Testaccio ya da Da Remo\'da ince Roma pizzası.',['Yemek'],'Testaccio']
+ ]},
+ {id:'g03',ad:'3 Oca',bas:'3 Ocak · Son gün ve dönüş',alt:'Ayın ilk pazarı: devlet müzeleri ve Kolezyum ücretsiz ama çok kalabalık. Hafif bir sabah, güzel bir öğle yemeği, havalimanı.',uy:'Uçuştan 3 saat önce yola çık. Termini\'den Leonardo Express ~14 €, taksi Fiumicino\'ya sabit tarife ~55 €.',it:[
+  ['09:00','Porta Portese bit pazarı','Pazar sabahları Trastevere\'de dev pazar: antika, plak, eski eşya. Cüzdanına dikkat.',['Pazar','Ücretsiz'],'Porta Portese'],
+  ['10:30','Ya da Villa Borghese ve Pincio','Şehrin parkı. Borghese Galerisi\'ne (Bernini, Caravaggio) sadece rezervasyonla girilir, birkaç gün önceden al.',['Park','Rezervasyon'],'Galleria Borghese'],
+  ['12:30','Veda yemeği: Roscioli Salumeria','Roma\'nın en çok övülen carbonarası. Rezervasyon şart. Pazar açık mı diye bak; Armando al Pantheon pazar kapalı.',['Yemek'],'Roscioli Salumeria con Cucina'],
+  ['14:00','Son gelato','Fatamorgana veya Gelateria del Teatro.',['Tatlı'],'Gelateria del Teatro'],
+  ['15:00','Havalimanına hareket','Termini\'den Leonardo Express her 15-30 dakikada bir.',['Ulaşım'],'Roma Termini']
+ ]}
+];
+const YEMEK=[
+ ['Roscioli Salumeria con Cucina','Pasta','Şehrin en ünlü carbonarası, şarküteri tezgâhı. Rezervasyon şart.','€€€'],
+ ['Armando al Pantheon','Pasta','1961\'den beri klasik Roma mutfağı. Haftalar önceden dolar, pazar kapalı.','€€'],
+ ['Da Enzo al 29','Pasta','Trastevere\'nin en sevilen trattoriası. Kuyruk olur, erken git.','€€'],
+ ['Tonnarello','Pasta','Trastevere, bol porsiyon, rezervasyonsuz, uygun fiyat.','€'],
+ ['Flavio al Velavevodetto','Pasta','Testaccio, efsane tonnarelli cacio e pepe.','€€'],
+ ['Felice a Testaccio','Pasta','Cacio e pepe masada karıştırılarak gelir.','€€'],
+ ["L'Osteria della Trippa",'Pasta','Michelin\'in trattoria listesinde, Navona yakını.','€€'],
+ ['Da Remo','Pizza','Testaccio, ince ve çıtır Roma pizzası, sadece akşam.','€'],
+ ['Pizzarium Bonci','Pizza','Vatikan yakını, dilim pizzanın zirvesi.','€'],
+ ['Antico Forno Roscioli','Pizza','Fırın: pizza bianca, pizza rossa, kahvaltılık.','€'],
+ ['Supplizio','Sokak','Supplì\'nin en iyisi, Via dei Banchi Vecchi.','€'],
+ ['Trapizzino','Sokak','Üçgen pizza cebi içinde Roma yemekleri.','€'],
+ ['Fatamorgana','Gelato','Doğal malzeme, ilginç tatlar.','€'],
+ ['Gelateria del Teatro','Gelato','Navona yakını, taze yapım.','€'],
+ ['Giolitti','Gelato','1900\'den beri, klasik ve kalabalık.','€'],
+ ["Sant'Eustachio Il Caffè",'Kahve','Kremalı efsane espresso.','€'],
+ ["Tazza d'Oro",'Kahve','Pantheon yanında, granita di caffè meşhur.','€'],
+ ['Pasticceria Regoli','Kahve','Kremalı maritozzo için Roma\'nın adresi.','€']
+];
+const IPUCU=[
+ ['Hava','Ocak\'ta 3-13 °C, yağmur ihtimali var. Mont, şemsiye ve rahat ayakkabı. Güneş 16:50 civarı batar.'],
+ ['Kapalı günler','1 Ocak: Kolezyum, Forum, Vatikan Müzeleri kapalı. Vatikan Müzeleri pazar da kapalı (ayın son pazarı hariç).'],
+ ['Ulaşım','Metro, otobüs ve tram için temassız kartla turnikeden geç, tek biniş 100 dk ~1,50 €. Yılbaşında metro 02:30\'a kadar.'],
+ ['Havalimanı','Leonardo Express: Termini ↔ Fiumicino 32 dk, ~14 €. Taksi şehir merkezine sabit tarife ~55 €, sadece beyaz resmî taksiye bin.'],
+ ['Biletler','Kolezyum: ticketing.colosseo.it · Vatikan: museivaticani.va · Borghese: rezervasyon zorunlu. Aracı siteler daha pahalı.'],
+ ['Kıyafet','Kiliselerde ve Vatikan\'da omuz ve diz kapalı olmalı.'],
+ ['Cep hırsızları','Metro, 64 ve 40 numaralı otobüs, Trevi ve Termini çevresi. Telefonu arka cebe koyma.'],
+ ['Restoran','Hesaba kişi başı "coperto" eklenir, normal. Bahşiş zorunlu değil, memnunsan yuvarla. Ayakta kahve masadakinden ucuz.'],
+ ['Su','Sokaklardaki "nasoni" çeşmelerinin suyu içilir, şişeni doldur.'],
+ ['Acil','Avrupa acil numarası 112.']
+];
+const L=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ok=L('roma-gittim'),fav=L('roma-fav');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kart=(key,saat,ad,acik,etk,harita)=>`<li class="it${ok[key]?' bitti':''}" data-k="${key}">
+ <div class="saat">${saat}</div>
+ <div><h3>${esc(ad)}</h3><p>${esc(acik)}</p><div class="etk">${etk.map(e=>`<span>${esc(e)}</span>`).join('')}<a href="${M(harita)}" target="_blank" rel="noopener">Haritada aç</a></div></div>
+ <div class="btns"><button class="ok" aria-pressed="${!!ok[key]}" aria-label="Gittim" title="Gittim">✓</button><button class="fav" aria-pressed="${!!fav[key]}" aria-label="Favori" title="Favori">★</button></div></li>`;
+document.getElementById('gunler').innerHTML=GUN.map(g=>`<div class="gun" id="${g.id}" hidden><h2>${g.bas}</h2><p class="alt">${g.alt}</p><p class="uyari">${g.uy}</p><ul class="akis">${g.it.map((x,i)=>kart(g.id+'-'+i,x[0],x[1],x[2],x[3],x[4])).join('')}</ul></div>`).join('');
+const TUR=['Hepsi','Pasta','Pizza','Sokak','Gelato','Kahve','Favoriler'];let tur='Hepsi';
+const yciz=()=>{document.getElementById('yfiltre').innerHTML=TUR.map(t=>`<button aria-pressed="${t===tur}" data-t="${t}">${t}</button>`).join('');
+ document.getElementById('ylist').innerHTML=YEMEK.map((y,i)=>[y,'y-'+i]).filter(([y,k])=>tur==='Hepsi'||y[1]===tur||(tur==='Favoriler'&&fav[k])).map(([y,k])=>kart(k,y[3],y[0],y[2],[y[1]],y[0])).join('')||'<li class="alt">Henüz favori yok, ★ ile ekle.</li>'};
+yciz();
+document.getElementById('ipucu').innerHTML=IPUCU.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+const SEK=[...GUN.map(g=>[g.id,g.ad]),['yemek','Yemek'],['bilgi','Bilgiler'],['notlar','Notlarım']];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=SEK.map(s=>`<button role="tab" data-s="${s[0]}">${s[1]}</button>`).join('');
+const ozet=()=>{const n=Object.values(ok).filter(Boolean).length,f=Object.values(fav).filter(Boolean).length;document.getElementById('ozet').innerHTML=`<span class="say">${n} yer gidildi</span> · ${f} favori`};
+const goster=id=>{if(!SEK.some(s=>s[0]===id))id='g31';
+ document.querySelectorAll('.gun').forEach(e=>e.hidden=e.id!==id);
+ const gs=id.startsWith('g');document.getElementById('gunler').hidden=!gs;
+ ['yemek','bilgi','notlar'].forEach(s=>document.getElementById(s).hidden=s!==id);
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===id));
+ if(id==='notlar')ozet()};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.s;goster(b.dataset.s);scrollTo({top:document.querySelector('nav').offsetTop})});
+addEventListener('hashchange',()=>goster(location.hash.slice(1)));
+goster(location.hash.slice(1));
+document.querySelector('main').addEventListener('click',e=>{
+ const t=e.target.closest('[data-t]');if(t){tur=t.dataset.t;yciz();return}
+ const b=e.target.closest('.btns button');if(!b)return;
+ const k=b.closest('.it').dataset.k,o=b.classList.contains('ok')?ok:fav;o[k]=!o[k];
+ S(o===ok?'roma-gittim':'roma-fav',o);b.setAttribute('aria-pressed',!!o[k]);
+ if(o===ok)b.closest('.it').classList.toggle('bitti',!!o[k]);
+ if(tur==='Favoriler'&&o===fav)yciz()});
+const not=document.getElementById('not');
+try{not.value=localStorage.getItem('roma-not')||''}catch(e){}
+not.addEventListener('input',()=>{try{localStorage.setItem('roma-not',not.value)}catch(e){}});
+}
+</script>
+</body>
+</html>
